@@ -1,0 +1,13 @@
+% Paperpile: link references.bib at project root. Cite with \cite{key}.
+\IfFileExists{references.bib}{%
+  \ifthesiscited
+  \bibliographystyle{thesis}
+  \bibliography{references}
+  \else\thesischapter{References}\fi
+}{%
+  % Manual fallback when no .bib is linked.
+  \begin{thebibliography}{99}
+  \thesisrefsetup
+  \bibitem{key} \field{書誌情報を記入}{Bibliographic details}
+  \end{thebibliography}
+}

@@ -1,0 +1,56 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{thesis-writing}[2026/12/15 v0.7 Thesis writing helpers]
+\RequirePackage{etoolbox}
+\RequirePackage{graphicx}
+\RequirePackage{subcaption}
+\RequirePackage{float}
+\RequirePackage{rotating}
+\RequirePackage{booktabs}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+
+% Respect caption language changes at the point of use.
+\providecommand{\englishfigures}{}
+\renewcommand{\englishfigures}{%
+  \renewcommand{\figurename}{Fig}\renewcommand{\tablename}{Table}%
+  \def\thesis@figprefix{Fig.~}\def\thesis@tabprefix{Table~}}
+\providecommand{\japanesefigures}{}
+\renewcommand{\japanesefigures}{%
+  \renewcommand{\figurename}{図}\renewcommand{\tablename}{表}%
+  \def\thesis@figprefix{図}\def\thesis@tabprefix{表}}
+\englishfigures
+\DeclareRobustCommand{\figref}[1]{\thesis@figprefix\ref{#1}}
+\DeclareRobustCommand{\tabref}[1]{\thesis@tabprefix\ref{#1}}
+\DeclareRobustCommand{\paneltag}[1]{(\subref{#1})}
+\NewDocumentCommand{\panelref}{m m}{%
+  \figref{#1}%
+  \begingroup
+  \def\thesis@sep{}%
+  \def\do##1{\thesis@sep\subref{##1}\def\thesis@sep{,\nobreak\thinspace}}%
+  \docsvlist{#2}%
+  \endgroup}
+\newcommand{\figimage}[2][\linewidth]{\includegraphics[width=#1]{#2}}
+% Optional width, arbitrary body, caption, label.
+\NewDocumentCommand{\figpanel}{O{.48\linewidth} +m m m}{%
+  \begin{subfigure}[t]{#1}\centering
+  #2\par
+  \caption{#3}\label{#4}%
+  \end{subfigure}}
+\newcommand{\imagepanel}[4][.48\linewidth]{%
+  \figpanel[#1]{\figimage{#2}}{#3}{#4}}
+\providecommand{\til}{\ensuremath{\sim}}
+\DeclareRobustCommand{\valrange}[2]{\ensuremath{#1\sim#2}}
+\DeclareRobustCommand{\modelname}[1]{{\thesisroman\itshape #1}}
+\newcommand{\newmodel}[2]{\newcommand{#1}{\modelname{#2}}}
+% Use once near the end of the thesis. Flush pending floats first.
+\newcommand{\thesissupplement}{%
+  \thesischapter{Supplementary Information}%
+  \setcounter{figure}{0}\setcounter{table}{0}%
+  \renewcommand{\thefigure}{S\arabic{figure}}%
+  \renewcommand{\thetable}{S\arabic{table}}%
+  \renewcommand{\thesection}{\Alph{section}}%
+  \renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}%
+  \providecommand{\theHsection}{}\renewcommand{\theHsection}{supp.\Alph{section}}%
+  \providecommand{\theHfigure}{}\renewcommand{\theHfigure}{supp.\arabic{figure}}%
+  \providecommand{\theHtable}{}\renewcommand{\theHtable}{supp.\arabic{table}}}
+\endinput

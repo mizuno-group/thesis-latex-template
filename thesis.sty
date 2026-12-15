@@ -1,0 +1,16 @@
+\ProvidesPackage{thesis}[2026/12/15 Figures and tables]
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\RequirePackage{amsmath}
+\captionsetup{labelsep=period,labelfont=bf,justification=raggedright,singlelinecheck=false}
+% Keep the citation where the author places it, including before a period.
+\RequirePackage[superscript,nomove,nospace]{cite}
+\RequirePackage{xurl}
+\urlstyle{same}
+\renewcommand{\citedash}{\hbox{–}}
+\renewcommand{\@biblabel}[1]{#1.}
+\newcommand{\thesisrefsetup}{\raggedright\setlength{\itemsep}{3bp}\setlength{\parsep}{0pt}\emergencystretch=2em}
+% Avoid running BibTeX before the first citation, even with a linked database.
+\newif\ifthesiscited
+\AddToHook{cmd/@nocite/before}{\global\thesiscitedtrue}
+\RequirePackage{thesis-writing}

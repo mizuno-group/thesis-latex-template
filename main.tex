@@ -1,0 +1,33 @@
+\documentclass[master,japanese,combined]{thesis}
+% master / doctoral, japanese / english
+% Remove combined for separate Results and Discussion chapters.
+% Optional: nolabel, countcover, restart, selftoc, noselftoc
+\title{［和文題目］}
+\englishtitle{[English title]}
+\author{［氏名］}
+% 修士用
+\admissionyear{［入学年］}
+\laboratory{［所属］}
+\supervisor{［指導教員氏名・職名］}
+% \japanesefigures
+% \newmodel{\baselineModel}{Baseline-A}
+\begin{document}
+\maketitle
+\tableofcontents
+\input{chapters/01-abbreviations}
+\input{chapters/02-general-introduction}
+\input{chapters/03-abstract}
+\input{chapters/04-introduction}
+\ifcombined
+  \input{chapters/05-results-and-discussion}
+\else
+  \input{chapters/05-results}
+  \input{chapters/06-discussion}
+\fi
+\input{chapters/07-conclusions-and-future-perspective}
+\input{chapters/08-figures-and-tables}
+\input{chapters/09-materials-and-methods}
+\input{chapters/10-acknowledgement}
+% \input{chapters/supplement}
+\input{chapters/11-references}
+\end{document}

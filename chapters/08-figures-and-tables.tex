@@ -1,0 +1,27 @@
+\thesischapter{Figures and Tables}
+\begin{figure}[htbp]
+\centering
+% Replace the box with \includegraphics[width=.9\linewidth]{figure.pdf}
+\fbox{\parbox[c][42mm][c]{.88\linewidth}{\centering\field{図を挿入}{Insert figure}}}
+\caption{\field{図の説明}{Figure caption}}\label{fig:one}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{\field{表題}{Table title}}\label{tab:one}
+\centering
+\begin{tabular}{ll}
+\hline
+\field{列名}{Column} & \field{列名}{Column}\\\hline
+\field{項目}{Item} & \field{値}{Value}\\\hline
+\end{tabular}
+\end{table}
+
+% Two image panels. Replace both paths before uncommenting.
+% \begin{figure}[htbp]
+% \centering
+% \imagepanel{figures/a.pdf}{Panel A}{fig:pair-a}\hfill
+% \imagepanel{figures/b.pdf}{Panel B}{fig:pair-b}
+% \caption{\paneltag{fig:pair-a} First. \paneltag{fig:pair-b} Second.}
+% \label{fig:pair}
+% \end{figure}
+% In the text: \panelref{fig:pair}{fig:pair-a,fig:pair-b}
