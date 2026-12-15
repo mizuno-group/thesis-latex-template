@@ -9,7 +9,7 @@
 <a id="overleaf"></a>
 ### Overleaf を使う
 
-1. [Overleaf](https://www.overleaf.com/project) で **New Project → Upload Project** を選び、ZIP を解凍せずにアップロードします。
+1. [Overleaf](https://www.overleaf.com/project) で **New Project → Upload Project** を選び、右のReleasesからダウンロードしたZIP を解凍せずにアップロードします。
 2. **Settings → Compiler** で **LuaLaTeX** を選びます。**Main document** は `main.tex` です。
 3. **Recompile** を押します。
 
