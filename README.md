@@ -1,6 +1,6 @@
 # 修士・博士論文の LaTeX テンプレート
 
-初期設定は**修士論文・日本語・Results & Discussion を1章にまとめる形式**です。表紙と章構成は `main.tex`、本文は `chapters/` の中で編集します。
+表紙と章構成は `main.tex`、本文は `chapters/` の中で編集します。
 
 ## 1. PDF を作る
 
